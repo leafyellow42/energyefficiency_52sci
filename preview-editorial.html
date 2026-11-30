@@ -202,7 +202,19 @@ nav.pn a small{font-size:11px}
 .media-item img{height:clamp(130px,18vw,205px)}
 .extra{font-size:13px}
 @media(max-width:760px){.wrap{padding:16px}.reading{font-size:17px}.media-item img{height:140px}}
-:root{--bg:#f1f3ef;--paper:#fff;--road:#d5ded8;--line:#344a43;--ink:#233a35;--sub:#65766d;--water:#367e78;--water-l:#d6ebe6}header.h{border:0;border-bottom:1px solid var(--road);border-radius:16px 16px 0 0;padding:30px 34px 22px}header.h .icon{display:none}header.h h1{font-size:clamp(25px,3.5vw,35px);letter-spacing:-.04em}article{border:0;padding:28px 34px;gap:36px}.extra{border:0;border-top:1px solid var(--road);border-radius:0 0 16px 16px;padding:16px 34px}.media-item button{border:0;border-radius:10px;overflow:hidden}.nb-back,nav.pn a{border:1px solid var(--road);border-radius:8px}.where .scene{border:0;border-radius:6px}.reading{letter-spacing:-.015em}
+header.h{border:0;border-bottom:1px solid var(--road);border-radius:16px 16px 0 0;padding:30px 34px 22px}header.h .icon{display:none}header.h h1{font-size:clamp(25px,3.5vw,35px);letter-spacing:-.04em}article{border:0;padding:28px 34px;gap:36px}.extra{border:0;border-top:1px solid var(--road);border-radius:0 0 16px 16px;padding:16px 34px}.media-item button{border:0;border-radius:10px;overflow:hidden}.nb-back,nav.pn a{border:1px solid var(--road);border-radius:8px}.where .scene{border:0;border-radius:6px}.reading{letter-spacing:-.015em}
+
+/* Editorial layout, original village palette */
+header.h .icon{display:flex;width:56px;height:56px;background:var(--tile);border:1px solid var(--road);border-radius:10px;flex:none}
+header.h{gap:16px}
+header.h .no{color:var(--acc)}
+.gal{display:grid;gap:18px;align-content:start}
+.media-item{display:flex;flex-direction:column;gap:0;margin:0}
+.media-item button{border-radius:9px 9px 0 0;background:var(--tile);border:1px solid var(--road);border-bottom:0}
+.media-item img{height:auto;max-height:205px;aspect-ratio:4/3;object-fit:contain}
+.media-item figcaption{display:block;text-align:left;margin:0;padding:9px 12px;background:var(--tile);border:1px solid var(--road);border-top:0;border-radius:0 0 9px 9px;font-size:13px;line-height:1.55;word-break:keep-all}
+.media-item figcaption::before{content:attr(data-label);display:block;font-size:11px;font-weight:800;color:var(--acc);margin-bottom:2px}
+@media(max-width:760px){header.h .icon{width:44px;height:44px}header.h{padding:20px 18px 16px}article{padding:20px 18px}.extra{padding:12px 18px}.gal{gap:10px}.media-item figcaption{padding:8px;font-size:12px}}
 </style>
 </head>
 <body class="water">
@@ -221,8 +233,8 @@ nav.pn a small{font-size:11px}
 
   <article>
     <aside class="gal" aria-label="사진과 원리 그림">
-<figure class="media-item"><button type="button" aria-label="빗물 저금통 사진 확대"><img src="images/water-03.jpg" alt="건물 홈통에 연결한 빗물 저금통"></button><figcaption>건물 홈통에 연결한 빗물 저금통</figcaption></figure>
-<figure class="media-item"><button type="button" aria-label="원리 그림 확대"><img src="images/water-03-info.jpg" alt="그림으로 보는 빗물 저금통"></button><figcaption>그림으로 보는 빗물 저금통</figcaption></figure>
+<figure class="media-item"><button type="button" aria-label="빗물 저금통 사진 확대"><img src="images/water-03.jpg" alt="건물 홈통에 연결한 빗물 저금통"></button><figcaption data-label="사진 01">건물 홈통에 연결한 빗물 저금통</figcaption></figure>
+<figure class="media-item"><button type="button" aria-label="원리 그림 확대"><img src="images/water-03-info.jpg" alt="그림으로 보는 빗물 저금통"></button><figcaption data-label="그림 02">그림으로 보는 빗물 저금통</figcaption></figure>
 </aside>
 <div class="reading">
 <p>비가 내리면 건물의 지붕에 떨어진 빗물은 빗물이 흐르는 통로를 따라 땅이나 하수도<sup><a class="fn" id="ref1" href="#note1" aria-label="하수도 낱말 풀이 1">1</a></sup>로 흘러갑니다. 이렇게 흘러가는 빗물을 모아 두었다가 필요할 때 사용할 수 있도록 만든 시설이 빗물 저금통입니다.</p>
