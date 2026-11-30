@@ -155,6 +155,37 @@ dialog button{display:block;margin:8px 0 8px auto;padding:8px 16px;font:inherit}
 .extra a{color:var(--ink)}
 nav.pn{margin-top:24px}
 @media(max-width:700px){article{display:flex;flex-direction:column;gap:16px}.gal{order:-1;width:min(100%,340px);align-self:center}.gv{max-height:210px}.reading{width:100%}}
+
+/* Refined reading page */
+.wrap{max-width:1160px;padding:24px clamp(24px,4vw,48px) 32px}
+.wrap>.nb{border:0;background:transparent;display:inline-flex;vertical-align:middle}
+.nb-back{border:1px solid var(--line);width:40px;height:40px;background:var(--paper)}
+.nb-ic{display:none}
+.nb-t{font-size:15px;padding:10px 12px}
+.where{float:right;margin:0;gap:8px;height:40px}
+.where .scene{width:64px;min-height:38px}
+.where .txt{padding:0}
+.where .txt p{display:none}
+.where .txt b{font-size:14px}
+header.h{clear:both;margin:24px 0 0;padding:24px 28px 18px;background:var(--paper);border:1px solid var(--road);border-bottom:3px solid var(--acc);gap:14px}
+header.h .icon{width:48px;height:48px;border:0;background:var(--tile)}
+header.h .no{font-size:13px;color:var(--sub)}
+header.h h1{font-size:clamp(24px,3vw,30px);line-height:1.35}
+article{background:var(--paper);border:1px solid var(--road);border-top:0;padding:26px 28px;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px}
+.reading{font-size:18px;line-height:1.85}
+.reading p{margin:0 0 18px;line-height:1.85}
+.gal{display:grid;gap:14px}
+.media-item{margin:0;min-width:0}
+.media-item button{display:block;width:100%;padding:0;border:1px solid var(--road);background:#fff;cursor:zoom-in;position:relative}
+.media-item img{display:block;width:100%;height:clamp(130px,17vw,195px);object-fit:contain}
+.media-item figcaption{font-size:13px;line-height:1.5;margin-top:5px}
+.media-item button::after{content:'＋';position:absolute;bottom:6px;right:6px;background:var(--paper);color:var(--ink);border:1px solid var(--road);width:28px;height:28px;line-height:26px;font-size:18px}
+.extra{margin:0;background:var(--paper);border:1px solid var(--road);border-top:0;padding:12px 28px 16px;display:flex;gap:16px;flex-wrap:wrap;align-items:baseline}
+.extra details{font-size:14px}
+nav.pn{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+nav.pn a{font-size:14px;padding:8px 14px;max-width:48%}
+nav.pn a small{font-size:11px}
+@media(max-width:760px){.wrap{padding:16px}.where .scene{display:none}header.h{padding:16px;margin-top:16px}article{display:flex;flex-direction:column;padding:20px;gap:22px}.reading{order:0;width:100%;font-size:17px}.gal{order:1;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px}.media-item img{height:140px}.extra{padding:12px 20px}}
 </style>
 </head>
 <body class="water">
@@ -172,21 +203,10 @@ nav.pn{margin-top:24px}
   </header>
 
   <article>
-    <figure class="gal" id="gal">
-      <div class="gwrap">
-        <div class="gv" tabindex="0" aria-label="사진과 그림 넘겨 보기">
-          <div class="slide"><img src="images/water-03.jpg" alt="건물 홈통에 연결한 빗물 저금통"></div>
-          <div class="slide"><img src="images/water-03-info.jpg" alt="그림으로 보는 빗물 저금통" loading="lazy"></div>
-        </div>
-        <button class="gnav gprev" type="button" aria-label="이전">‹</button>
-        <button class="gnav gnext" type="button" aria-label="다음">›</button>
-      </div>
-      <div class="thumbs">
-        <button type="button" aria-current="true" aria-label="사진 보기"><img src="images/water-03.jpg" alt=""></button>
-        <button type="button" aria-label="그림 설명 보기"><img src="images/water-03-info.jpg" alt=""></button>
-      </div>
-      <figcaption class="gcap" data-caps="건물 홈통에 연결한 빗물 저금통|그림으로 보는 빗물 저금통"><b>1 / 2</b> 건물 홈통에 연결한 빗물 저금통</figcaption>
-    <button class="zoom" type="button" id="zoom">사진 크게 보기 ↗</button></figure>
+    <aside class="gal" aria-label="사진과 원리 그림">
+<figure class="media-item"><button type="button" aria-label="빗물 저금통 사진 확대"><img src="images/water-03.jpg" alt="건물 홈통에 연결한 빗물 저금통"></button><figcaption>건물 홈통에 연결한 빗물 저금통</figcaption></figure>
+<figure class="media-item"><button type="button" aria-label="원리 그림 확대"><img src="images/water-03-info.jpg" alt="그림으로 보는 빗물 저금통"></button><figcaption>그림으로 보는 빗물 저금통</figcaption></figure>
+</aside>
 <div class="reading">
 <p>비가 내리면 건물의 지붕에 떨어진 빗물은 빗물이 흐르는 통로를 따라 땅이나 하수도로 흘러갑니다. 이렇게 흘러가는 빗물을 모아 두었다가 필요할 때 사용할 수 있도록 만든 시설이 빗물 저금통입니다.</p>
 <p>빗물 저금통은 주택이나 학교, 공공시설 등에 설치할 수 있습니다. 비가 내릴 때 모아 둔 물은 비가 그친 뒤에도 사용할 수 있습니다.</p>
@@ -314,7 +334,7 @@ const Mosaic={
 </script>
 <script>
 const dlg=document.getElementById('photo-dialog');
-document.getElementById('zoom').onclick=()=>{const i=Math.round(document.querySelector('.gv').scrollLeft/document.querySelector('.gv').clientWidth);const src=document.querySelectorAll('.gv img')[i];const img=dlg.querySelector('img');img.src=src.src;img.alt=src.alt;dlg.showModal();};
+document.querySelectorAll('.media-item button').forEach(b=>b.onclick=()=>{const src=b.querySelector('img'),img=dlg.querySelector('img');img.src=src.src;img.alt=src.alt;dlg.showModal();});
 document.getElementById('close-photo').onclick=()=>dlg.close();
 </script></body>
 </html>
