@@ -3,133 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>센서등 설치하기</title>
+<title>사람이 없는 복도의 조명</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#f4efe3; --paper:#ffffff; --tile:#faf8f3; --ink:#2b2c2f; --sub:#6a6760; --line:#45464a;
-  --sky:#dfeef2; --hill:#6f9e5a; --hill-d:#55824a; --grass:#a9cf7f; --road:#c9c2b2;
-  --water:#3b82c4; --water-l:#a9d3f0;
-  --forest:#4f9a48; --forest-l:#b9dfae;
-  --mineral:#8a7560; --mineral-l:#d3c6b6;
-  --energy:#e0a91b; --energy-l:#f7e08a;
-  --px-k:#2b2c2f; --px-w:#ffffff; --px-g:#9aa0a6; --px-c:#bfe0f2; --px-u:#4a90c8; --px-d:#2f5d8a;
-  --px-e:#5aa84f; --px-f:#9ccf6b; --px-y:#f2c230; --px-o:#e8893a; --px-r:#d9534f; --px-n:#8b5e3c; --px-m:#c49a6c;
-  --wall:#f3e6c9; --brick:#b5654a;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    color-scheme:dark;
-    --bg:#1d1e1b; --paper:#262724; --tile:#2c2d2a; --ink:#ecebe4; --sub:#a9a69d; --line:#9c9a93;
-    --sky:#25343c; --hill:#4c7340; --hill-d:#3d5f35; --grass:#5f8546; --road:#5b574e;
-    --px-k:#1b1c1e; --wall:#d9ccb0;
-  }
-}
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --bg:#1d1e1b; --paper:#262724; --tile:#2c2d2a; --ink:#ecebe4; --sub:#a9a69d; --line:#9c9a93;
-  --sky:#25343c; --hill:#4c7340; --hill-d:#3d5f35; --grass:#5f8546; --road:#5b574e;
-  --px-k:#1b1c1e; --wall:#d9ccb0;
-}
-
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg); color:var(--ink); font-family:"Gothic A1","Noto Sans KR",sans-serif; font-size:18px; line-height:1.8; word-break:keep-all}
-.wrap{max-width:760px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:24px 56px}
-svg.px{display:block; shape-rendering:crispEdges}
-.water{--acc:var(--water); --acc-l:var(--water-l)} .forest{--acc:var(--forest); --acc-l:var(--forest-l)} .mineral{--acc:var(--mineral); --acc-l:var(--mineral-l)} .energy{--acc:var(--energy); --acc-l:var(--energy-l)}
-a.back{display:inline-block; color:var(--ink); text-decoration:none; font-weight:700; font-size:15px; border:2px solid var(--line); background:var(--paper); padding:4px 12px}
-a.back:hover{background:var(--tile)}
-
-/* place strip */
-.where{margin-top:18px; display:flex; align-items:stretch; border:2px solid var(--line); background:var(--paper)}
-.where .scene{width:200px; flex:none; background:var(--sky); border-right:2px solid var(--line)}
-.where .scene{position:relative; overflow:hidden; min-height:110px}
-.where .scene canvas{position:absolute; width:190%; height:auto; image-rendering:pixelated; image-rendering:crisp-edges}
-.cat{display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; color:var(--ink)}
-.cat i{width:10px; height:10px; background:var(--acc)}
-.where .txt{padding:12px 16px; display:flex; flex-direction:column; justify-content:center}
-.where .txt p{margin:0; font-size:14px; color:var(--sub); line-height:1.5}
-.where .txt b{display:inline-flex; align-items:center; gap:6px; color:var(--ink); font-size:15px}
-
-
-/* heading */
-header.h{display:flex; align-items:center; gap:18px; margin:30px 0 8px; padding-bottom:14px; border-bottom:4px solid var(--acc)}
-header.h .icon{width:84px; height:84px; flex:none; border:2px solid var(--line); background:var(--paper); display:flex; align-items:center; justify-content:center}
-header.h .icon svg{width:62%}
-header.h .no{margin:0; font-size:14px; color:var(--sub); font-weight:700; letter-spacing:.04em}
-header.h h1{margin:0; font-size:clamp(28px,6vw,38px); line-height:1.2; font-weight:800}
-
-article p{margin:20px 0}
-figure{margin:28px 0}
-.ph{border:2px dashed var(--line); background:var(--tile); aspect-ratio:16/8; display:flex; align-items:center; justify-content:center; color:var(--sub); font-size:15px; text-align:center; padding:12px}
-figcaption{font-size:14px; color:var(--sub); margin-top:6px}
-h2.sec{font-size:20px; font-weight:800; margin:40px 0 12px; display:flex; align-items:center; gap:8px}
-h2.sec::before{content:""; width:12px; height:12px; background:var(--acc)}
-.vids figure{margin:0 0 22px}
-.video{position:relative; aspect-ratio:16/9; border:2px solid var(--line); background:var(--tile)}
-.video iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
-.ph.has{border:2px solid var(--line); padding:0; aspect-ratio:auto; display:block}
-.ph img{display:block; width:100%; height:auto}
-figcaption small{color:var(--sub); font-size:12px}
-figcaption small a{color:inherit}
-.video .ph{position:absolute; inset:0; aspect-ratio:auto; border:0}
-.gloss{border:2px solid var(--line); background:var(--paper); padding:6px 18px}
-.gloss dl{margin:0}
-.gloss div{padding:10px 0; border-bottom:1px solid var(--road)}
-.gloss div:last-child{border-bottom:0}
-.gloss dt{font-weight:800; display:inline}
-.gloss dd{display:inline; margin:0 0 0 8px; color:var(--ink)}
-.src{font-size:14px; color:var(--sub); padding-left:20px}
-nav.pn{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:44px}
-nav.pn a{border:2px solid var(--line); background:var(--paper); color:var(--ink); text-decoration:none; padding:12px 14px; font-weight:700; font-size:16px; line-height:1.4}
-nav.pn a small{display:block; color:var(--sub); font-weight:500; font-size:13px}
-nav.pn a.next{text-align:right}
-nav.pn a:hover{background:var(--tile)}
-nav.pn span{visibility:hidden}
-@media (max-width:520px){
-  .where .scene{width:120px}
-  header.h .icon{width:64px; height:64px}
-}
-/* one nav box: [back][icon][title] */
-.nb{display:inline-flex; align-items:stretch; max-width:100%; border:2px solid var(--line); background:var(--paper); color:var(--ink)}
-.nb-back{display:flex; align-items:center; justify-content:center; width:46px; flex:none; border:0; border-right:2px solid var(--line); background:var(--paper); color:var(--ink); text-decoration:none; font:800 22px/1 "Gothic A1",sans-serif; padding:0 0 3px; cursor:pointer}
-.nb-back:hover,.nb-back:focus-visible{background:var(--tile); outline:none}
-.nb-ic{display:flex; align-items:center; flex:none; padding-left:12px}
-.nb-ic svg{width:24px; height:auto; display:block}
-.nb-t{margin:0; padding:9px 16px 9px 10px; font-size:clamp(17px,2.2vw,21px); font-weight:800; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
-.nb>.nb-t:first-child{padding-left:16px}
-.wrap>.nb{position:sticky; top:10px; z-index:20}
-body{animation:pagein .3s ease-out}
-@keyframes pagein{from{opacity:0}}
-@media (prefers-reduced-motion:reduce){body{animation:none}}
-/* photo + infographic slider */
-.gal{margin:24px 0 8px}
-.gwrap{position:relative}
-.gv{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; border:2px solid var(--line); background:var(--tile); aspect-ratio:3/2; scrollbar-width:none; outline:none}
-.gv::-webkit-scrollbar{display:none}
-.gv:focus-visible{outline:3px solid var(--acc); outline-offset:2px}
-.gv .slide{flex:0 0 100%; scroll-snap-align:start; display:flex; align-items:center; justify-content:center; background:#fff}
-.gv img{width:100%; height:100%; object-fit:contain; display:block}
-.gnav{position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; border:2px solid var(--line); background:var(--paper); color:var(--ink); font:800 26px/1 "Gothic A1",sans-serif; cursor:pointer; padding:0 0 4px}
-.gnav:hover{background:var(--tile)}
-.gnav[disabled]{opacity:0; pointer-events:none}
-.gprev{left:8px} .gnext{right:8px}
-.thumbs{display:flex; gap:10px; justify-content:center; margin-top:10px}
-.thumbs button{width:84px; aspect-ratio:3/2; padding:0; border:2px solid var(--road); background:#fff; cursor:pointer; opacity:.55}
-.thumbs button[aria-current="true"]{border:3px solid var(--acc); opacity:1}
-.thumbs img{width:100%; height:100%; object-fit:cover; display:block}
-.gcap{text-align:center}
-.gcap b{color:var(--ink); margin-right:6px}
-@media (prefers-reduced-motion:reduce){.gv{scroll-behavior:auto}}
-.note{font-size:15px; color:var(--sub); margin:0 0 12px}
-</style>
+<link rel="stylesheet" href="reading.css">
 </head>
 <body class="energy">
 <div class="wrap">
-  <nav class="nb" aria-label="이동"><a class="nb-back" href="./#apt" aria-label="아파트로 돌아가기" title="아파트로 돌아가기">←</a><span class="nb-ic" id="nb-ic"></span><b class="nb-t">센서등 설치하기</b></nav>
+  <nav class="nb" aria-label="이동"><a class="nb-back" href="./#apt" aria-label="아파트로 돌아가기" title="아파트로 돌아가기">←</a><span class="nb-ic" id="nb-ic"></span><b class="nb-t">아파트로 돌아가기</b></nav>
 
   <div class="where">
     <div class="scene"><canvas id="where-c" aria-hidden="true"></canvas></div>
@@ -138,41 +20,17 @@ body{animation:pagein .3s ease-out}
 
   <header class="h">
     <div class="icon" id="icon"></div>
-    <div><p class="no">에너지 04</p><h1>센서등 설치하기</h1></div>
+    <div><p class="no">에너지 04</p><h1>사람이 없는 복도의 조명</h1></div>
   </header>
 
-  <article>
-    <figure class="gal" id="gal">
-      <div class="gwrap">
-        <div class="gv" tabindex="0" aria-label="사진과 그림 넘겨 보기">
-          <div class="slide"><img src="images/energy-04.jpg" alt="현관 천장의 동작 감지 센서등"></div>
-          <div class="slide"><img src="images/energy-04-info.jpg" alt="그림으로 보는 센서등" loading="lazy"></div>
-        </div>
-        <button class="gnav gprev" type="button" aria-label="이전">‹</button>
-        <button class="gnav gnext" type="button" aria-label="다음">›</button>
-      </div>
-      <div class="thumbs">
-        <button type="button" aria-current="true" aria-label="사진 보기"><img src="images/energy-04.jpg" alt=""></button>
-        <button type="button" aria-label="그림 설명 보기"><img src="images/energy-04-info.jpg" alt=""></button>
-      </div>
-      <figcaption class="gcap" data-caps="현관 천장의 동작 감지 센서등|그림으로 보는 센서등"><b>1 / 2</b> 현관 천장의 동작 감지 센서등</figcaption>
-    </figure>
-    <p>센서등은 사람이 다가오면 켜지고 없으면 꺼지는 등입니다. 대부분 사람 몸에서 나오는 열, 즉 &#x27;적외선&#x27;의 변화를 알아채는 감지기가 들어 있습니다.</p>
-    <p>현관, 복도, 계단처럼 사람이 잠깐 지나가는 곳에 달면 불 끄는 것을 잊어도 저절로 꺼져 전기를 아낄 수 있습니다.</p>
-    <p>적외선 감지기는 열을 가진 물체가 &#x27;움직여야&#x27; 알아채서, 가만히 앉아 있으면 불이 꺼지기도 합니다. 그래서 오래 머무는 곳보다 지나가는 곳에 알맞습니다.</p>
-  </article>
+  <article><aside class="gal" aria-label="사진과 원리 그림"><figure class="media-item"><button type="button" aria-label="사진 확대"><img src="images/energy-04.jpg" alt="현관 천장의 동작 감지 센서등"></button><figcaption data-label="사진 01">복도와 조명</figcaption></figure><figure class="media-item"><button type="button" aria-label="원리 그림 확대"><img src="images/energy-04-info.jpg" alt="그림으로 보는 센서등" loading="lazy"></button><figcaption data-label="그림 02">구조와 작동 원리</figcaption></figure></aside><div class="reading"><p>아파트의 현관이나 복도, 계단은 사람들이 잠깐씩 이용하는 장소입니다. 이러한 곳에 사람이 없는데도 불이 계속 켜져 있으면 전기가 낭비됩니다.</p>
+<p>센서등은 사람의 움직임을 감지하여 자동으로 켜지는 조명입니다. 사람이 지나가면 불이 켜지고, 일정 시간 동안 사람의 움직임이 없으면 저절로 꺼집니다.</p>
+<p>센서등을 사용하면 사람이 필요할 때마다 직접 불을 켜고 끄지 않아도 됩니다. 현관이나 복도처럼 사람들이 잠깐씩 이용하는 곳에 센서등을 설치하면 불을 끄는 것을 잊어버려도 저절로 꺼지기 때문에 불필요한 전기 사용을 줄일 수 있습니다.</p></div></article>
+<dialog id="photo-dialog"><button type="button" id="close-photo">닫기 ×</button><img alt=""></dialog>
 
-
-  <h2 class="sec">낱말 풀이</h2>
-  <div class="gloss"><dl>
-    <div><dt>감지기</dt><dd>빛, 열, 움직임 같은 변화를 알아채는 장치.</dd></div>
-    <div><dt>적외선</dt><dd>눈에 보이지 않는 빛으로, 따뜻한 물체에서 많이 나온다.</dd></div>
-    <div><dt>LED</dt><dd>전기를 적게 쓰고 오래가는 전구.</dd></div>
-  </dl></div>
-
-  <nav class="pn">
-    <a class="prev" href="energy-02.html"><small>이전 카드</small>← 전열 교환기 사용하기</a>
-    <a class="next" href="energy-10.html"><small>다음 카드</small>베란다에 태양광 패널 달기 →</a>
+<nav class="pn">
+    <a class="prev" href="energy-02.html"><small>이전 카드</small>← 겨울철 환기와 실내 온도</a>
+    <a class="next" href="energy-10.html"><small>다음 카드</small>베란다에 내리쬐는 햇빛 →</a>
   </nav>
 </div>
 <script src="village.js"></script>
@@ -286,5 +144,5 @@ const Mosaic={
   addEventListener("pageshow",e=>{ if(e.persisted) document.querySelectorAll("canvas.mosaic").forEach(c=>c.remove()); });
 })();
 </script>
-</body>
+<script>(()=>{const d=document.getElementById("photo-dialog");document.querySelectorAll(".media-item button").forEach(b=>b.addEventListener("click",()=>{const i=b.querySelector("img"),o=d.querySelector("img");o.src=i.src;o.alt=i.alt;d.showModal()}));document.getElementById("close-photo").addEventListener("click",()=>d.close());d.addEventListener("click",e=>{if(e.target===d)d.close()});document.querySelectorAll(".fn").forEach(a=>a.addEventListener("click",()=>{const n=document.getElementById(a.hash.slice(1));if(n)setTimeout(()=>n.focus({preventScroll:true}),0)}))})();</script></body>
 </html>

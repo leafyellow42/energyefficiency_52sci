@@ -3,133 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>옥상에 식물 심기(옥상 녹화)</title>
+<title>뜨거운 건물의 옥상</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#f4efe3; --paper:#ffffff; --tile:#faf8f3; --ink:#2b2c2f; --sub:#6a6760; --line:#45464a;
-  --sky:#dfeef2; --hill:#6f9e5a; --hill-d:#55824a; --grass:#a9cf7f; --road:#c9c2b2;
-  --water:#3b82c4; --water-l:#a9d3f0;
-  --forest:#4f9a48; --forest-l:#b9dfae;
-  --mineral:#8a7560; --mineral-l:#d3c6b6;
-  --energy:#e0a91b; --energy-l:#f7e08a;
-  --px-k:#2b2c2f; --px-w:#ffffff; --px-g:#9aa0a6; --px-c:#bfe0f2; --px-u:#4a90c8; --px-d:#2f5d8a;
-  --px-e:#5aa84f; --px-f:#9ccf6b; --px-y:#f2c230; --px-o:#e8893a; --px-r:#d9534f; --px-n:#8b5e3c; --px-m:#c49a6c;
-  --wall:#f3e6c9; --brick:#b5654a;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    color-scheme:dark;
-    --bg:#1d1e1b; --paper:#262724; --tile:#2c2d2a; --ink:#ecebe4; --sub:#a9a69d; --line:#9c9a93;
-    --sky:#25343c; --hill:#4c7340; --hill-d:#3d5f35; --grass:#5f8546; --road:#5b574e;
-    --px-k:#1b1c1e; --wall:#d9ccb0;
-  }
-}
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --bg:#1d1e1b; --paper:#262724; --tile:#2c2d2a; --ink:#ecebe4; --sub:#a9a69d; --line:#9c9a93;
-  --sky:#25343c; --hill:#4c7340; --hill-d:#3d5f35; --grass:#5f8546; --road:#5b574e;
-  --px-k:#1b1c1e; --wall:#d9ccb0;
-}
-
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg); color:var(--ink); font-family:"Gothic A1","Noto Sans KR",sans-serif; font-size:18px; line-height:1.8; word-break:keep-all}
-.wrap{max-width:760px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:24px 56px}
-svg.px{display:block; shape-rendering:crispEdges}
-.water{--acc:var(--water); --acc-l:var(--water-l)} .forest{--acc:var(--forest); --acc-l:var(--forest-l)} .mineral{--acc:var(--mineral); --acc-l:var(--mineral-l)} .energy{--acc:var(--energy); --acc-l:var(--energy-l)}
-a.back{display:inline-block; color:var(--ink); text-decoration:none; font-weight:700; font-size:15px; border:2px solid var(--line); background:var(--paper); padding:4px 12px}
-a.back:hover{background:var(--tile)}
-
-/* place strip */
-.where{margin-top:18px; display:flex; align-items:stretch; border:2px solid var(--line); background:var(--paper)}
-.where .scene{width:200px; flex:none; background:var(--sky); border-right:2px solid var(--line)}
-.where .scene{position:relative; overflow:hidden; min-height:110px}
-.where .scene canvas{position:absolute; width:190%; height:auto; image-rendering:pixelated; image-rendering:crisp-edges}
-.cat{display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; color:var(--ink)}
-.cat i{width:10px; height:10px; background:var(--acc)}
-.where .txt{padding:12px 16px; display:flex; flex-direction:column; justify-content:center}
-.where .txt p{margin:0; font-size:14px; color:var(--sub); line-height:1.5}
-.where .txt b{display:inline-flex; align-items:center; gap:6px; color:var(--ink); font-size:15px}
-
-
-/* heading */
-header.h{display:flex; align-items:center; gap:18px; margin:30px 0 8px; padding-bottom:14px; border-bottom:4px solid var(--acc)}
-header.h .icon{width:84px; height:84px; flex:none; border:2px solid var(--line); background:var(--paper); display:flex; align-items:center; justify-content:center}
-header.h .icon svg{width:62%}
-header.h .no{margin:0; font-size:14px; color:var(--sub); font-weight:700; letter-spacing:.04em}
-header.h h1{margin:0; font-size:clamp(28px,6vw,38px); line-height:1.2; font-weight:800}
-
-article p{margin:20px 0}
-figure{margin:28px 0}
-.ph{border:2px dashed var(--line); background:var(--tile); aspect-ratio:16/8; display:flex; align-items:center; justify-content:center; color:var(--sub); font-size:15px; text-align:center; padding:12px}
-figcaption{font-size:14px; color:var(--sub); margin-top:6px}
-h2.sec{font-size:20px; font-weight:800; margin:40px 0 12px; display:flex; align-items:center; gap:8px}
-h2.sec::before{content:""; width:12px; height:12px; background:var(--acc)}
-.vids figure{margin:0 0 22px}
-.video{position:relative; aspect-ratio:16/9; border:2px solid var(--line); background:var(--tile)}
-.video iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
-.ph.has{border:2px solid var(--line); padding:0; aspect-ratio:auto; display:block}
-.ph img{display:block; width:100%; height:auto}
-figcaption small{color:var(--sub); font-size:12px}
-figcaption small a{color:inherit}
-.video .ph{position:absolute; inset:0; aspect-ratio:auto; border:0}
-.gloss{border:2px solid var(--line); background:var(--paper); padding:6px 18px}
-.gloss dl{margin:0}
-.gloss div{padding:10px 0; border-bottom:1px solid var(--road)}
-.gloss div:last-child{border-bottom:0}
-.gloss dt{font-weight:800; display:inline}
-.gloss dd{display:inline; margin:0 0 0 8px; color:var(--ink)}
-.src{font-size:14px; color:var(--sub); padding-left:20px}
-nav.pn{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:44px}
-nav.pn a{border:2px solid var(--line); background:var(--paper); color:var(--ink); text-decoration:none; padding:12px 14px; font-weight:700; font-size:16px; line-height:1.4}
-nav.pn a small{display:block; color:var(--sub); font-weight:500; font-size:13px}
-nav.pn a.next{text-align:right}
-nav.pn a:hover{background:var(--tile)}
-nav.pn span{visibility:hidden}
-@media (max-width:520px){
-  .where .scene{width:120px}
-  header.h .icon{width:64px; height:64px}
-}
-/* one nav box: [back][icon][title] */
-.nb{display:inline-flex; align-items:stretch; max-width:100%; border:2px solid var(--line); background:var(--paper); color:var(--ink)}
-.nb-back{display:flex; align-items:center; justify-content:center; width:46px; flex:none; border:0; border-right:2px solid var(--line); background:var(--paper); color:var(--ink); text-decoration:none; font:800 22px/1 "Gothic A1",sans-serif; padding:0 0 3px; cursor:pointer}
-.nb-back:hover,.nb-back:focus-visible{background:var(--tile); outline:none}
-.nb-ic{display:flex; align-items:center; flex:none; padding-left:12px}
-.nb-ic svg{width:24px; height:auto; display:block}
-.nb-t{margin:0; padding:9px 16px 9px 10px; font-size:clamp(17px,2.2vw,21px); font-weight:800; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
-.nb>.nb-t:first-child{padding-left:16px}
-.wrap>.nb{position:sticky; top:10px; z-index:20}
-body{animation:pagein .3s ease-out}
-@keyframes pagein{from{opacity:0}}
-@media (prefers-reduced-motion:reduce){body{animation:none}}
-/* photo + infographic slider */
-.gal{margin:24px 0 8px}
-.gwrap{position:relative}
-.gv{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; border:2px solid var(--line); background:var(--tile); aspect-ratio:3/2; scrollbar-width:none; outline:none}
-.gv::-webkit-scrollbar{display:none}
-.gv:focus-visible{outline:3px solid var(--acc); outline-offset:2px}
-.gv .slide{flex:0 0 100%; scroll-snap-align:start; display:flex; align-items:center; justify-content:center; background:#fff}
-.gv img{width:100%; height:100%; object-fit:contain; display:block}
-.gnav{position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; border:2px solid var(--line); background:var(--paper); color:var(--ink); font:800 26px/1 "Gothic A1",sans-serif; cursor:pointer; padding:0 0 4px}
-.gnav:hover{background:var(--tile)}
-.gnav[disabled]{opacity:0; pointer-events:none}
-.gprev{left:8px} .gnext{right:8px}
-.thumbs{display:flex; gap:10px; justify-content:center; margin-top:10px}
-.thumbs button{width:84px; aspect-ratio:3/2; padding:0; border:2px solid var(--road); background:#fff; cursor:pointer; opacity:.55}
-.thumbs button[aria-current="true"]{border:3px solid var(--acc); opacity:1}
-.thumbs img{width:100%; height:100%; object-fit:cover; display:block}
-.gcap{text-align:center}
-.gcap b{color:var(--ink); margin-right:6px}
-@media (prefers-reduced-motion:reduce){.gv{scroll-behavior:auto}}
-.note{font-size:15px; color:var(--sub); margin:0 0 12px}
-</style>
+<link rel="stylesheet" href="reading.css">
 </head>
 <body class="energy">
 <div class="wrap">
-  <nav class="nb" aria-label="이동"><a class="nb-back" href="./#tower" aria-label="큰 건물로 돌아가기" title="큰 건물로 돌아가기">←</a><span class="nb-ic" id="nb-ic"></span><b class="nb-t">옥상에 식물 심기(옥상 녹화)</b></nav>
+  <nav class="nb" aria-label="이동"><a class="nb-back" href="./#tower" aria-label="큰 건물로 돌아가기" title="큰 건물로 돌아가기">←</a><span class="nb-ic" id="nb-ic"></span><b class="nb-t">큰 건물로 돌아가기</b></nav>
 
   <div class="where">
     <div class="scene"><canvas id="where-c" aria-hidden="true"></canvas></div>
@@ -138,45 +20,15 @@ body{animation:pagein .3s ease-out}
 
   <header class="h">
     <div class="icon" id="icon"></div>
-    <div><p class="no">에너지 09</p><h1>옥상에 식물 심기(옥상 녹화)</h1></div>
+    <div><p class="no">에너지 09</p><h1>뜨거운 건물의 옥상</h1></div>
   </header>
 
-  <article>
-    <figure class="gal" id="gal">
-      <div class="gwrap">
-        <div class="gv" tabindex="0" aria-label="사진과 그림 넘겨 보기">
-          <div class="slide"><img src="images/energy-09.jpg" alt="풀과 나무를 심은 건물 옥상"></div>
-          <div class="slide"><img src="images/energy-09-info.jpg" alt="그림으로 보는 옥상 녹화" loading="lazy"></div>
-        </div>
-        <button class="gnav gprev" type="button" aria-label="이전">‹</button>
-        <button class="gnav gnext" type="button" aria-label="다음">›</button>
-      </div>
-      <div class="thumbs">
-        <button type="button" aria-current="true" aria-label="사진 보기"><img src="images/energy-09.jpg" alt=""></button>
-        <button type="button" aria-label="그림 설명 보기"><img src="images/energy-09-info.jpg" alt=""></button>
-      </div>
-      <figcaption class="gcap" data-caps="풀과 나무를 심은 건물 옥상|그림으로 보는 옥상 녹화"><b>1 / 2</b> 풀과 나무를 심은 건물 옥상</figcaption>
-    </figure>
-    <p>옥상 녹화는 건물 옥상에 흙을 깔고 풀과 나무를 심는 것입니다. 식물이 햇빛을 가리고, 잎에서 물이 수증기로 빠져나가며 열을 빼앗아 주변을 시원하게 합니다.</p>
-    <p>꼭대기 층이 여름엔 시원하고 겨울엔 따뜻해져 냉난방 에너지를 함께 아낍니다. 빗물을 머금어 홍수를 줄이고 새와 곤충의 쉼터도 됩니다.</p>
-    <p>물을 머금은 흙은 매우 무거워서 건물이 견딜 수 있는지 먼저 살펴야 하고, 물이 새지 않게 하는 공사도 필요합니다.</p>
-  </article>
-
-  <h2 class="sec">영상으로 보기</h2>
-  <div class="vids">
-    <figure class="vid"><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/MfNS66zwKrw" title="&#x27;천연 에어컨&#x27; 옥상 텃밭...냉방비까지 절감" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-      <figcaption>&#x27;천연 에어컨&#x27; 옥상 텃밭...냉방비까지 절감 · YTN 사이언스 · 1분 49초 · <a class="yt" href="https://www.youtube.com/watch?v=MfNS66zwKrw" target="_blank" rel="noopener">유튜브에서 보기 ↗</a></figcaption></figure>
-  </div>
-
-  <h2 class="sec">낱말 풀이</h2>
-  <div class="gloss"><dl>
-    <div><dt>녹화</dt><dd>나무나 풀을 심어 푸르게 만드는 것.</dd></div>
-    <div><dt>증산 작용</dt><dd>식물의 잎에서 물이 수증기가 되어 빠져나가는 일.</dd></div>
-    <div><dt>방수</dt><dd>물이 스며들거나 새지 않게 막는 것.</dd></div>
-  </dl></div>
-
-  <nav class="pn">
-    <a class="prev" href="energy-08.html"><small>이전 카드</small>← 창문 바깥에 차양 달기</a>
+  <article><aside class="gal" aria-label="사진과 원리 그림"><figure class="media-item"><button type="button" aria-label="사진 확대"><img src="images/energy-09.jpg" alt="풀과 나무를 심은 건물 옥상"></button><figcaption data-label="사진 01">건물 옥상의 모습</figcaption></figure><figure class="media-item"><button type="button" aria-label="원리 그림 확대"><img src="images/energy-09-info.jpg" alt="그림으로 보는 옥상 녹화" loading="lazy"></button><figcaption data-label="그림 02">구조와 작동 원리</figcaption></figure></aside><div class="reading"><p>건물의 옥상은 햇빛을 직접 받기 때문에 여름철에 매우 뜨거워집니다. 옥상의 열이 건물 내부로 전달되면 실내 온도도 높아집니다.</p>
+<p>옥상 녹화<sup><a class="fn" id="ref1" href="#note1" aria-label="녹화 낱말 풀이 1">1</a></sup>는 건물의 옥상에 흙을 깔고 풀이나 나무를 심는 것입니다. 옥상에 심은 식물은 그늘을 만들어 햇빛이 옥상 바닥에 직접 닿는 것을 줄여 줍니다. 또한 흙과 식물은 옥상의 열이 건물 내부로 전달되는 것을 줄여 줍니다.</p>
+<p>옥상에 조성된 녹색 공간은 사람들이 휴식을 취하거나 새와 곤충이 살아가는 장소로도 활용할 수 있습니다. 건물의 옥상에 흙을 깔고 식물을 심으면 여름철 건물 내부를 시원하게 유지하는 데 도움이 되어 에어컨 사용을 줄일 수 있습니다.</p><section class="footnotes" aria-label="낱말 풀이"><h2>낱말 풀이</h2><div id="note1" tabindex="-1"><span class="fn-num">1</span><span><strong>녹화</strong>　나무나 풀을 심어 푸르게 만드는 것.</span><a href="#ref1" aria-label="본문으로 돌아가기">↩</a></div></section></div></article>
+<dialog id="photo-dialog"><button type="button" id="close-photo">닫기 ×</button><img alt=""></dialog>
+<nav class="pn">
+    <a class="prev" href="energy-08.html"><small>이전 카드</small>← 여름철 창문으로 들어오는 햇빛</a>
     <span></span>
   </nav>
 </div>
@@ -291,5 +143,5 @@ const Mosaic={
   addEventListener("pageshow",e=>{ if(e.persisted) document.querySelectorAll("canvas.mosaic").forEach(c=>c.remove()); });
 })();
 </script>
-</body>
+<script>(()=>{const d=document.getElementById("photo-dialog");document.querySelectorAll(".media-item button").forEach(b=>b.addEventListener("click",()=>{const i=b.querySelector("img"),o=d.querySelector("img");o.src=i.src;o.alt=i.alt;d.showModal()}));document.getElementById("close-photo").addEventListener("click",()=>d.close());d.addEventListener("click",e=>{if(e.target===d)d.close()});document.querySelectorAll(".fn").forEach(a=>a.addEventListener("click",()=>{const n=document.getElementById(a.hash.slice(1));if(n)setTimeout(()=>n.focus({preventScroll:true}),0)}))})();</script></body>
 </html>
