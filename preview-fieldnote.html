@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>빗물 저금통으로 빗물 모으기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4efe3; --paper:#ffffff; --tile:#faf8f3; --ink:#2b2c2f; --sub:#6a6760; --line:#45464a;
+  --sky:#dfeef2; --hill:#6f9e5a; --hill-d:#55824a; --grass:#a9cf7f; --road:#c9c2b2;
+  --water:#3b82c4; --water-l:#a9d3f0;
+  --forest:#4f9a48; --forest-l:#b9dfae;
+  --mineral:#8a7560; --mineral-l:#d3c6b6;
+  --energy:#e0a91b; --energy-l:#f7e08a;
+  --px-k:#2b2c2f; --px-w:#ffffff; --px-g:#9aa0a6; --px-c:#bfe0f2; --px-u:#4a90c8; --px-d:#2f5d8a;
+  --px-e:#5aa84f; --px-f:#9ccf6b; --px-y:#f2c230; --px-o:#e8893a; --px-r:#d9534f; --px-n:#8b5e3c; --px-m:#c49a6c;
+  --wall:#f3e6c9; --brick:#b5654a;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#1d1e1b; --paper:#262724; --tile:#2c2d2a; --ink:#ecebe4; --sub:#a9a69d; --line:#9c9a93;
+    --sky:#25343c; --hill:#4c7340; --hill-d:#3d5f35; --grass:#5f8546; --road:#5b574e;
+    --px-k:#1b1c1e; --wall:#d9ccb0;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#1d1e1b; --paper:#262724; --tile:#2c2d2a; --ink:#ecebe4; --sub:#a9a69d; --line:#9c9a93;
+  --sky:#25343c; --hill:#4c7340; --hill-d:#3d5f35; --grass:#5f8546; --road:#5b574e;
+  --px-k:#1b1c1e; --wall:#d9ccb0;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg); color:var(--ink); font-family:"Gothic A1","Noto Sans KR",sans-serif; font-size:18px; line-height:1.8; word-break:keep-all}
+.wrap{max-width:760px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:24px 56px}
+svg.px{display:block; shape-rendering:crispEdges}
+.water{--acc:var(--water); --acc-l:var(--water-l)} .forest{--acc:var(--forest); --acc-l:var(--forest-l)} .mineral{--acc:var(--mineral); --acc-l:var(--mineral-l)} .energy{--acc:var(--energy); --acc-l:var(--energy-l)}
+a.back{display:inline-block; color:var(--ink); text-decoration:none; font-weight:700; font-size:15px; border:2px solid var(--line); background:var(--paper); padding:4px 12px}
+a.back:hover{background:var(--tile)}
+
+/* place strip */
+.where{margin-top:18px; display:flex; align-items:stretch; border:2px solid var(--line); background:var(--paper)}
+.where .scene{width:200px; flex:none; background:var(--sky); border-right:2px solid var(--line)}
+.where .scene{position:relative; overflow:hidden; min-height:110px}
+.where .scene canvas{position:absolute; width:190%; height:auto; image-rendering:pixelated; image-rendering:crisp-edges}
+.cat{display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; color:var(--ink)}
+.cat i{width:10px; height:10px; background:var(--acc)}
+.where .txt{padding:12px 16px; display:flex; flex-direction:column; justify-content:center}
+.where .txt p{margin:0; font-size:14px; color:var(--sub); line-height:1.5}
+.where .txt b{display:inline-flex; align-items:center; gap:6px; color:var(--ink); font-size:15px}
+
+
+/* heading */
+header.h{display:flex; align-items:center; gap:18px; margin:30px 0 8px; padding-bottom:14px; border-bottom:4px solid var(--acc)}
+header.h .icon{width:84px; height:84px; flex:none; border:2px solid var(--line); background:var(--paper); display:flex; align-items:center; justify-content:center}
+header.h .icon svg{width:62%}
+header.h .no{margin:0; font-size:14px; color:var(--sub); font-weight:700; letter-spacing:.04em}
+header.h h1{margin:0; font-size:clamp(28px,6vw,38px); line-height:1.2; font-weight:800}
+
+article p{margin:20px 0}
+figure{margin:28px 0}
+.ph{border:2px dashed var(--line); background:var(--tile); aspect-ratio:16/8; display:flex; align-items:center; justify-content:center; color:var(--sub); font-size:15px; text-align:center; padding:12px}
+figcaption{font-size:14px; color:var(--sub); margin-top:6px}
+h2.sec{font-size:20px; font-weight:800; margin:40px 0 12px; display:flex; align-items:center; gap:8px}
+h2.sec::before{content:""; width:12px; height:12px; background:var(--acc)}
+.vids figure{margin:0 0 22px}
+.video{position:relative; aspect-ratio:16/9; border:2px solid var(--line); background:var(--tile)}
+.video iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+.ph.has{border:2px solid var(--line); padding:0; aspect-ratio:auto; display:block}
+.ph img{display:block; width:100%; height:auto}
+figcaption small{color:var(--sub); font-size:12px}
+figcaption small a{color:inherit}
+.video .ph{position:absolute; inset:0; aspect-ratio:auto; border:0}
+.gloss{border:2px solid var(--line); background:var(--paper); padding:6px 18px}
+.gloss dl{margin:0}
+.gloss div{padding:10px 0; border-bottom:1px solid var(--road)}
+.gloss div:last-child{border-bottom:0}
+.gloss dt{font-weight:800; display:inline}
+.gloss dd{display:inline; margin:0 0 0 8px; color:var(--ink)}
+.src{font-size:14px; color:var(--sub); padding-left:20px}
+nav.pn{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:44px}
+nav.pn a{border:2px solid var(--line); background:var(--paper); color:var(--ink); text-decoration:none; padding:12px 14px; font-weight:700; font-size:16px; line-height:1.4}
+nav.pn a small{display:block; color:var(--sub); font-weight:500; font-size:13px}
+nav.pn a.next{text-align:right}
+nav.pn a:hover{background:var(--tile)}
+nav.pn span{visibility:hidden}
+@media (max-width:520px){
+  .where .scene{width:120px}
+  header.h .icon{width:64px; height:64px}
+}
+/* one nav box: [back][icon][title] */
+.nb{display:inline-flex; align-items:stretch; max-width:100%; border:2px solid var(--line); background:var(--paper); color:var(--ink)}
+.nb-back{display:flex; align-items:center; justify-content:center; width:46px; flex:none; border:0; border-right:2px solid var(--line); background:var(--paper); color:var(--ink); text-decoration:none; font:800 22px/1 "Gothic A1",sans-serif; padding:0 0 3px; cursor:pointer}
+.nb-back:hover,.nb-back:focus-visible{background:var(--tile); outline:none}
+.nb-ic{display:flex; align-items:center; flex:none; padding-left:12px}
+.nb-ic svg{width:24px; height:auto; display:block}
+.nb-t{margin:0; padding:9px 16px 9px 10px; font-size:clamp(17px,2.2vw,21px); font-weight:800; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
+.nb>.nb-t:first-child{padding-left:16px}
+.wrap>.nb{position:sticky; top:10px; z-index:20}
+body{animation:pagein .3s ease-out}
+@keyframes pagein{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){body{animation:none}}
+/* photo + infographic slider */
+.gal{margin:24px 0 8px}
+.gwrap{position:relative}
+.gv{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; border:2px solid var(--line); background:var(--tile); aspect-ratio:3/2; scrollbar-width:none; outline:none}
+.gv::-webkit-scrollbar{display:none}
+.gv:focus-visible{outline:3px solid var(--acc); outline-offset:2px}
+.gv .slide{flex:0 0 100%; scroll-snap-align:start; display:flex; align-items:center; justify-content:center; background:#fff}
+.gv img{width:100%; height:100%; object-fit:contain; display:block}
+.gnav{position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; border:2px solid var(--line); background:var(--paper); color:var(--ink); font:800 26px/1 "Gothic A1",sans-serif; cursor:pointer; padding:0 0 4px}
+.gnav:hover{background:var(--tile)}
+.gnav[disabled]{opacity:0; pointer-events:none}
+.gprev{left:8px} .gnext{right:8px}
+.thumbs{display:flex; gap:10px; justify-content:center; margin-top:10px}
+.thumbs button{width:84px; aspect-ratio:3/2; padding:0; border:2px solid var(--road); background:#fff; cursor:pointer; opacity:.55}
+.thumbs button[aria-current="true"]{border:3px solid var(--acc); opacity:1}
+.thumbs img{width:100%; height:100%; object-fit:cover; display:block}
+.gcap{text-align:center}
+.gcap b{color:var(--ink); margin-right:6px}
+@media (prefers-reduced-motion:reduce){.gv{scroll-behavior:auto}}
+.note{font-size:15px; color:var(--sub); margin:0 0 12px}
+
+/* Tablet reading layout preview */
+.wrap{max-width:1120px;padding-block:18px 32px}
+.wrap>.nb{position:static}
+.nb-t{white-space:normal}
+.where{margin-top:12px;align-items:center;border:0;background:transparent}
+.where .scene{width:100px;min-height:56px;border:1px solid var(--line)}
+.where .txt{padding:4px 12px}
+.where .txt p{font-size:12px}
+header.h{margin:16px 0 20px;gap:12px;padding-bottom:12px}
+header.h .icon{width:52px;height:52px}
+header.h h1{font-size:clamp(24px,3vw,32px)}
+article{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:28px;align-items:start}
+.reading{grid-column:1;grid-row:1;min-width:0}
+.reading p{margin:0 0 16px;line-height:1.85}
+.reading p:last-child{margin-bottom:0}
+.gal{grid-column:2;grid-row:1;margin:0;min-width:0}
+.gv{aspect-ratio:4/3;max-height:260px}
+.thumbs{gap:8px;margin-top:8px}
+.thumbs button{width:64px}
+.gcap{font-size:13px;line-height:1.5}
+.zoom{display:block;margin:8px auto 0;padding:6px 12px;background:var(--paper);color:var(--ink);border:1px solid var(--line);font:inherit;font-size:14px;cursor:pointer}
+dialog{max-width:94vw;max-height:94vh;background:var(--paper);color:var(--ink);border:2px solid var(--line);padding:12px}
+dialog::backdrop{background:#000b}
+dialog img{display:block;max-width:85vw;max-height:76vh;object-fit:contain;margin:auto}
+dialog button{display:block;margin:8px 0 8px auto;padding:8px 16px;font:inherit}
+.extra{margin-top:22px;border-top:1px solid var(--road);padding-top:12px;font-size:14px;color:var(--sub)}
+.extra a{color:var(--ink)}
+nav.pn{margin-top:24px}
+@media(max-width:700px){article{display:flex;flex-direction:column;gap:16px}.gal{order:-1;width:min(100%,340px);align-self:center}.gv{max-height:210px}.reading{width:100%}}
+
+/* Refined reading page */
+.wrap{max-width:1160px;padding:24px clamp(24px,4vw,48px) 32px}
+.wrap>.nb{border:0;background:transparent;display:inline-flex;vertical-align:middle}
+.nb-back{border:1px solid var(--line);width:40px;height:40px;background:var(--paper)}
+.nb-ic{display:none}
+.nb-t{font-size:15px;padding:10px 12px}
+.where{float:right;margin:0;gap:8px;height:40px}
+.where .scene{width:64px;min-height:38px}
+.where .txt{padding:0}
+.where .txt p{display:none}
+.where .txt b{font-size:14px}
+header.h{clear:both;margin:24px 0 0;padding:24px 28px 18px;background:var(--paper);border:1px solid var(--road);border-bottom:3px solid var(--acc);gap:14px}
+header.h .icon{width:48px;height:48px;border:0;background:var(--tile)}
+header.h .no{font-size:13px;color:var(--sub)}
+header.h h1{font-size:clamp(24px,3vw,30px);line-height:1.35}
+article{background:var(--paper);border:1px solid var(--road);border-top:0;padding:26px 28px;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px}
+.reading{font-size:18px;line-height:1.85}
+.reading p{margin:0 0 18px;line-height:1.85}
+.gal{display:grid;gap:14px}
+.media-item{margin:0;min-width:0}
+.media-item button{display:block;width:100%;padding:0;border:1px solid var(--road);background:#fff;cursor:zoom-in;position:relative}
+.media-item img{display:block;width:100%;height:clamp(130px,17vw,195px);object-fit:contain}
+.media-item figcaption{font-size:13px;line-height:1.5;margin-top:5px}
+.media-item button::after{content:'＋';position:absolute;bottom:6px;right:6px;background:var(--paper);color:var(--ink);border:1px solid var(--road);width:28px;height:28px;line-height:26px;font-size:18px}
+.extra{margin:0;background:var(--paper);border:1px solid var(--road);border-top:0;padding:12px 28px 16px;display:flex;gap:16px;flex-wrap:wrap;align-items:baseline}
+.extra details{font-size:14px}
+nav.pn{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+nav.pn a{font-size:14px;padding:8px 14px;max-width:48%}
+nav.pn a small{font-size:11px}
+@media(max-width:760px){.wrap{padding:16px}.where .scene{display:none}header.h{padding:16px;margin-top:16px}article{display:flex;flex-direction:column;padding:20px;gap:22px}.reading{order:0;width:100%;font-size:17px}.gal{order:1;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px}.media-item img{height:140px}.extra{padding:12px 20px}}
+
+.wrap{max-width:1100px;padding:24px clamp(24px,4vw,48px) 32px}
+.reading{font-size:18px;line-height:1.85}
+.reading p{margin:0 0 18px}
+.fn{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;border-radius:5px;background:var(--acc-l);color:#183e60;font-size:11px;text-decoration:none;font-weight:800;vertical-align:super;margin:0 2px}
+.reading sup{line-height:0;vertical-align:baseline}
+.footnotes{margin-top:24px;border-top:1px solid var(--road);padding-top:12px;font-size:14px;line-height:1.6}
+.footnotes h2{font-size:12px;letter-spacing:.06em;color:var(--sub);margin:0 0 8px}
+.footnotes>div{display:flex;align-items:baseline;gap:9px;padding:7px 0;scroll-margin:24px}
+.footnotes>div:target{outline:2px solid var(--acc);outline-offset:4px}
+.fn-num{background:var(--acc-l);color:#183e60;border-radius:5px;min-width:20px;text-align:center;font-weight:800;font-size:12px}
+.footnotes a{color:var(--ink);text-decoration:none;margin-left:auto}
+.gal{align-content:start}
+.media-item img{height:clamp(130px,18vw,205px)}
+.extra{font-size:13px}
+@media(max-width:760px){.wrap{padding:16px}.reading{font-size:17px}.media-item img{height:140px}}
+:root{--bg:#e8edf1;--paper:#fbfcfd;--road:#cbd7df;--line:#405c73;--ink:#24394c;--sub:#60758a;--water:#377ba7;--water-l:#d9eaf7}header.h{background:var(--paper);border:1px solid var(--road);border-top:6px solid var(--acc);border-bottom:1px solid var(--road);padding:24px 28px}header.h .icon{background:var(--acc-l);border-radius:8px}article{gap:28px;background:var(--paper);padding:26px 28px}.gal{background:var(--bg);padding:12px;border-radius:8px}.media-item button{border:0;border-radius:5px;overflow:hidden}.extra{background:var(--paper)}.footnotes{background:var(--bg);border:0;border-left:3px solid var(--acc);padding:12px 14px;border-radius:0 6px 6px 0}.nb-back,nav.pn a{border:1px solid var(--road);border-radius:6px}
+</style>
+</head>
+<body class="water">
+<div class="wrap">
+  <nav class="nb" aria-label="이동"><a class="nb-back" href="./#school" aria-label="학교로 돌아가기" title="학교로 돌아가기">←</a><span class="nb-ic" id="nb-ic"></span><b class="nb-t">학교로 돌아가기</b></nav>
+
+  <div class="where">
+    <div class="scene"><canvas id="where-c" aria-hidden="true"></canvas></div>
+    <div class="txt"><p>지금 탐험하는 곳</p><b>학교 · 화단 옆</b><p style="margin-top:4px"><span class="cat"><i></i>물 자원</span></p></div>
+  </div>
+
+  <header class="h">
+    <div class="icon" id="icon"></div>
+    <div><p class="no">물 자원 03</p><h1>빗물 저금통으로 빗물 모으기</h1></div>
+  </header>
+
+  <article>
+    <aside class="gal" aria-label="사진과 원리 그림">
+<figure class="media-item"><button type="button" aria-label="빗물 저금통 사진 확대"><img src="images/water-03.jpg" alt="건물 홈통에 연결한 빗물 저금통"></button><figcaption>건물 홈통에 연결한 빗물 저금통</figcaption></figure>
+<figure class="media-item"><button type="button" aria-label="원리 그림 확대"><img src="images/water-03-info.jpg" alt="그림으로 보는 빗물 저금통"></button><figcaption>그림으로 보는 빗물 저금통</figcaption></figure>
+</aside>
+<div class="reading">
+<p>비가 내리면 건물의 지붕에 떨어진 빗물은 빗물이 흐르는 통로를 따라 땅이나 하수도<sup><a class="fn" id="ref1" href="#note1" aria-label="하수도 낱말 풀이 1">1</a></sup>로 흘러갑니다. 이렇게 흘러가는 빗물을 모아 두었다가 필요할 때 사용할 수 있도록 만든 시설이 빗물 저금통입니다.</p>
+<p>빗물 저금통은 주택이나 학교, 공공시설 등에 설치할 수 있습니다. 비가 내릴 때 모아 둔 물은 비가 그친 뒤에도 사용할 수 있습니다.</p>
+<p>우리는 화단에 물을 주거나 건물 주변을 청소할 때에도 수돗물을 사용합니다. 이러한 곳에 빗물을 대신 사용하면 수돗물 사용량을 줄이고 물 자원을 효율적으로 이용할 수 있습니다.</p>
+<p>빗물 저금통에 모은 물은 또 어디에 사용할 수 있을까요?</p>
+<section class="footnotes" aria-label="낱말 풀이"><h2>낱말 풀이</h2><div id="note1" tabindex="-1"><span class="fn-num">1</span><span><strong>하수도</strong>　사용한 물이나 빗물이 흘러가는 길.</span><a href="#ref1" aria-label="본문으로 돌아가기">↩</a></div></section></div></article>
+<dialog id="photo-dialog"><button type="button" id="close-photo">닫기 ×</button><img alt=""></dialog>
+
+  <div class="extra"><a href="https://www.youtube.com/watch?v=Eg9e1Hf46f4" target="_blank" rel="noopener noreferrer">▷ 관련 영상: 빗물 저금통 설치 사례 (KBS 뉴스 · 2분 20초) ↗</a></div>
+<nav class="pn">
+    <span></span>
+    <a class="next" href="forest-02.html"><small>다음 카드</small>재생 종이 쓰기 →</a>
+  </nav>
+</div>
+<script src="village.js"></script>
+<script>
+const ICON = {
+  faucet:["...kkkkk....","....kgk.....","kkkkkgkkkk..","kggggggggkk.","kkkkkkkkggk.",".......kggk.",".......kkkk.","............","........b...",".......bab..",".......aaa..","........a..."],
+  toilet:["...kkkkk....","...kwwwk....","...kwwwk....","...kkkkk....","kkkkkkkkkkk.","kwwwwwwwwwk.","kwbbbbbbbwk.",".kwwwwwwwk..","..kkwwwkk...","...kwwwk....","...kwwwk....","..kkkkkkk..."],
+  rain:["...kkkk.....","..kwwwwkk...",".kwwwwwwwk..",".kkkkkkkkk..","..a..a..a...","............","...a..a.....","..kkkkkkk...","..kbbbbbk...","..kaaaaak...","..kaaaaak...","..kkkkkkk..."],
+  grey:["..g......a..",".ggg....aaa.",".ggg.k..aaa.","ggggg.kaaaaa","gggggk.aaaaa",".ggg....aaa."],
+  fsc:[".kkkkkkkkk..",".kwwwwwwwk..",".kwwwawwwk..",".kwwaaawwk..",".kwaaaaawk..",".kwwaaawwk..",".kwaaaaawk..",".kwwwnwwwk..",".kwwwnwwwk..",".kwgggggwk..",".kwwwwwwwk..",".kkkkkkkkk.."],
+  recycled:["...aaaaa....","..a.....a...",".a.......a..",".a......aaa.",".a.......a..","............",".kkkkkkkkkk.",".kwwwwwwwwk.",".kkkkkkkkkk.",".kwwwwwwwwk.",".kkkkkkkkkk."],
+  pellet:[".........aa.","........aab.","........a...","....nn......","...nmmn.....","...nmmn.nn..","....nn.nmmn.",".nn....nmmn.","nmmn.nn.nn..","nmmnnmmn....",".nn.nmmn.nn.",".....nn.nmmn"],
+  urbanmine:["kkkkkk......","kbwbbk......","kbbbbk......","kbbbbk......","kbbbbk......","kbbbbk......","kggggk......","kkkkkk.yyyy.",".......oooo.","...yyyy.yyyy","...oooo.oooo"],
+  battery:["....kkkk....","..kkkkkkkk..","..kwwwwwwk..","..kwwwyywk..","..kwwyywwk..","..kwyyyywk..","..kwwyywwk..","..kwyywwwk..","..kwwwwwwk..","..kaaaaaak..","..kaaaaaak..","..kkkkkkkk.."],
+  repair:["........g..g","........g.gg","........gggg",".......ggg..","......ggg...",".....ggg....","....ggg.....","...aaa......","..aaa.......",".aaa........","aaa.........","aa.........."],
+  can:["...gggggg...","..kkkkkkkk..","..kwwwwwwk..","..kaaaaaak..","..kaawwaak..","..kaawwaak..","..kaaaaaak..","..kwwwwwwk..","..kkkkkkkk..","...gggggg..."],
+  grade:[".kkkkkkkkkk.",".kaaaaaaaak.",".kweewwwwwk.",".kwfffwwwwk.",".kwyyyywwwk.",".kwooooowwk.",".kwrrrrrrwk.",".kwwwwwwwwk.",".kkkkkkkkkk."],
+  erv:[".kkkkkkkkkk.",".kwwwwwwwwk.",".kwwwwwrwwk.",".kwrrrrrrwk.",".kwwwwwrwwk.",".kwwuwwwwwk.",".kwuuuuuuwk.",".kwwuwwwwwk.",".kwwwwwwwwk.",".kkkkkkkkkk."],
+  coolroof:["yy.......a..","yy......a...",".....kk.....","....kwwk....","...kwwwwk...","..kwwwwwwk..",".kkkkkkkkkk.","..kbbbbbbk..","..kbkkbbbk..","..kbkkbbbk..","..kkkkkkkk.."],
+  sensor:["....kkkk....","...kyyyyk...","a.kywyyyyk.a","a.kyyyyyyk.a","..kyyyyyyk..","...kyyyyk...","....kggk....","....kggk....",".....kk....."],
+  plug:["...aaaaaa...","..a......a..","....aaaa....","...a....a...",".....aa.....","............","....k..k....","....k..k....","..kkkkkkkk..","..kwwwwwwk..","..kwwwwwwk..","...kkkkkk...",".....kk....."],
+  bubble:["kkkkkkkkkkkk","kcccccccccck","kcwwcwwcwwck","kcwwcwwcwwck","kcccccccccck","kcwwcwwcwwck","kcwwcwwcwwck","kcccccccccck","kcwwcwwcwwck","kcwwcwwcwwck","kcccccccccck","kkkkkkkkkkkk"],
+  door:["..kkkkkkk...","..knnnnnka..","..knmmmnka..","..knmmmnka..","..knnnnnka..","..knnnnyka..","..knmmmnka..","..knmmmnka..","..knnnnnka..","..kkkkkkka.."],
+  awning:["kkkkkkkkkkkk","kawawawawawk","kawawawawawk",".kkkkkkkkkk.","..g.g.g.g...",".kkkkkkkkkk.",".kcccckccck.",".kcccckccck.",".kkkkkkkkkk.",".kcccckccck.",".kkkkkkkkkk."],
+  greenroof:["..e...e..e..",".eee.eee.ee.",".eeeeeeeeee.",".kkkkkkkkkk.",".kwwwwwwwwk.",".kwccwwccwk.",".kwccwwccwk.",".kwwwwwwwwk.",".kwccwwccwk.",".kwccwwccwk.",".kwwwwwwwwk.",".kkkkkkkkkk."],
+  balcony:["yy..........","yy..........","..kkkkkkkkk.","..kdddkdddk.","..kdddkdddk.","..kkkkkkkkk.","..kdddkdddk.","..kkkkkkkkk.","......k.....","kkkkkkkkkkkk","k.k.k.k.k.k.","k.k.k.k.k.k.","kkkkkkkkkkkk"],
+  solarwater:["....yyyy....","...yyyyyy...","...yyyyyy...","....yyyy....","............",".kkkkkkkkkk.",".kwwwwwwwwk.",".koooooooook.".slice(0,12),".koooooooook.".slice(0,12),".kkkkkkkkkk.","..k......k..","..k......k.."],
+  fridge:["..kkkkkkkk..","..kwcwwwwk..","..kwwwwgwk..","..kwwwwgwk..","..kkkkkkkk..","..kwwwwwwk..","..kwwwwgwk..","..kwwwwgwk..","..kwwwwgwk..","..kwwwwwwk..","..kkkkkkkk..","...k....k..."],
+  aircon:["kkkkkkkkkkkk","kwwwwwwwwwak","kwwwwwwwwwwk","kggggggggggk","kkkkkkkkkkkk","............","..c..c..c...","...c..c..c..","..c..c..c...","...c..c..c.."],
+  /* category emblems */
+  e_water:["...a...","..aaa..",".abaaa.","aabaaaa","aaaaaaa",".aaaaa.","..aaa.."],
+  e_forest:["..aaa..",".aaaaa.","aaabaaa","aaaaaaa",".aaaaa.","...n...","...n..."],
+  e_mineral:[".aaaaa.","abababa","aaaaaaa",".aaaaa.","..aaa..","...a..."],
+  e_energy:["....aa.","...aa..","..aa...",".aaaaa.","...aa..","..aa...",".aa...."]
+};
+ICON.solarwater[7]=".koooooooook".slice(0,11)+"."; ICON.solarwater[8]=ICON.solarwater[7];
+
+
+const PX = {k:"--px-k",w:"--px-w",g:"--px-g",c:"--px-c",u:"--px-u",d:"--px-d",e:"--px-e",f:"--px-f",y:"--px-y",o:"--px-o",r:"--px-r",n:"--px-n",m:"--px-m",a:"--acc",b:"--acc-l"};
+function pix(rows){
+  let minX=99,minY=99,maxX=-1,maxY=-1,out="";
+  rows.forEach((row,y)=>{[...row].forEach((ch,x)=>{
+    if(ch==="."||!PX[ch])return;
+    minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);
+    out+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="var(${PX[ch]})"/>`;
+  })});
+  const w=maxX-minX+1,h=maxY-minY+1,s=Math.max(w,h);
+  return `<svg class="px" viewBox="${minX-(s-w)/2} ${minY-(s-h)/2} ${s} ${s}" aria-hidden="true">${out}</svg>`;
+}
+
+
+
+document.getElementById("icon").innerHTML=pix(ICON.rain);
+document.getElementById("nb-ic").innerHTML=pix(ICON.rain);
+(function(){
+  const S=Village.SCENES["school"], cv=document.getElementById("where-c");
+  const info=S.draw(cv, getComputedStyle(document.documentElement).getPropertyValue("--sky").trim());
+  const it=S.items.find(x=>x.id==="rain"); if(!it) return;
+  const p=info.P(...it.at), box=cv.parentElement;
+  const place=()=>{ const bw=box.clientWidth, bh=box.clientHeight, w=bw*1.9, sc=w/info.W;
+    cv.style.left=Math.min(0,Math.max(bw-w, bw/2-p[0]*sc))+"px"; cv.style.top=Math.min(0,Math.max(bh-info.H*sc, bh*.62-p[1]*sc))+"px"; };
+  place(); addEventListener("resize",place);
+})();
+document.querySelectorAll(".ph[data-photo]").forEach(box=>{
+  const base=box.dataset.photo, exts=["jpg","jpeg","png","webp","JPG"]; let i=0;
+  const img=new Image(); img.alt=box.textContent.replace("사진 자리","").trim();
+  img.onload=()=>{ box.classList.add("has"); box.replaceChildren(img); };
+  img.onerror=()=>{ if(++i<exts.length) img.src=base+"."+exts[i]; };
+  img.src=base+"."+exts[0];
+});
+</script>
+<script>
+(function(){
+  const g=document.getElementById('gal'); if(!g) return;
+  const v=g.querySelector('.gv'), th=[...g.querySelectorAll('.thumbs button')], cap=g.querySelector('.gcap'),
+        caps=cap.dataset.caps.split('|'), pv=g.querySelector('.gprev'), nx=g.querySelector('.gnext'), n=th.length;
+  let cur=0;
+  function show(i){ cur=i; th.forEach((b,k)=>b.setAttribute('aria-current', k===i?'true':'false'));
+    cap.innerHTML='<b>'+(i+1)+' / '+n+'</b> '+caps[i]; pv.disabled=i===0; nx.disabled=i===n-1; }
+  function go(i){ i=Math.max(0,Math.min(n-1,i)); v.scrollTo({left:i*v.clientWidth}); show(i); }
+  v.addEventListener('scroll',()=>{ const i=Math.round(v.scrollLeft/v.clientWidth); if(i!==cur) show(i); },{passive:true});
+  th.forEach((b,k)=>b.addEventListener('click',()=>go(k)));
+  pv.addEventListener('click',()=>go(cur-1)); nx.addEventListener('click',()=>go(cur+1));
+  v.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){go(cur+1);e.preventDefault()} if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault()} });
+  addEventListener('resize',()=>{ v.style.scrollBehavior='auto'; v.scrollLeft=cur*v.clientWidth; v.style.scrollBehavior=''; });
+  show(0);
+})();
+</script>
+<script>
+/* pixel mosaic: card -> place */
+const Mosaic={
+  make(){ const c=document.createElement("canvas"), W=innerWidth, H=innerHeight, B=Math.max(28,Math.round(Math.min(W,H)/16));
+    c.width=W; c.height=H; c.className="mosaic"; c.style.cssText="position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:999;pointer-events:none";
+    document.body.appendChild(c); const cells=[]; for(let y=0;y<H;y+=B)for(let x=0;x<W;x+=B)cells.push([x,y]);
+    for(let i=cells.length-1;i>0;i--){const j=Math.random()*(i+1)|0; [cells[i],cells[j]]=[cells[j],cells[i]];}
+    return {c,g:c.getContext("2d"),cells,B}; },
+  col(){ return getComputedStyle(document.documentElement).getPropertyValue("--sky").trim()||"#dfeef2"; },
+  run(m,fill,done){ const N=8, per=Math.ceil(m.cells.length/N), col=this.col(), shade=["#ffffff","#c9e2ec"]; let k=0;
+    const t=setInterval(()=>{ for(const [x,y] of m.cells.slice(k*per,(k+1)*per)){
+        if(fill){ m.g.fillStyle=col; m.g.fillRect(x,y,m.B,m.B); } else m.g.clearRect(x,y,m.B,m.B); }
+      // a few sparkling blocks on the moving edge for a pixel feel
+      if(k<N-1) for(const [x,y] of m.cells.slice((k+1)*per,(k+1)*per+Math.ceil(per/3))){ m.g.fillStyle=shade[(x+y)/m.B%2|0]; m.g.fillRect(x,y,m.B,m.B); }
+      if(++k>=N){ clearInterval(t); done&&done(); } },45); }
+};
+</script>
+<script>
+(function(){ const a=document.querySelector(".nb-back"); if(!a) return;
+  a.addEventListener("click",e=>{ if(matchMedia("(prefers-reduced-motion: reduce)").matches||e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0) return;
+    e.preventDefault(); const m=Mosaic.make(), to=a.getAttribute("href").replace("./#","./?m#");
+    Mosaic.run(m,true,()=>{ m.g.fillStyle=Mosaic.col(); m.g.fillRect(0,0,m.c.width,m.c.height); location.href=to; }); });
+  addEventListener("pageshow",e=>{ if(e.persisted) document.querySelectorAll("canvas.mosaic").forEach(c=>c.remove()); });
+})();
+</script>
+<script>
+const dlg=document.getElementById('photo-dialog');
+document.querySelectorAll('.media-item button').forEach(b=>b.onclick=()=>{const src=b.querySelector('img'),img=dlg.querySelector('img');img.src=src.src;img.alt=src.alt;dlg.showModal();});
+document.getElementById('close-photo').onclick=()=>dlg.close();
+</script><script>document.querySelector('.fn').addEventListener('click',()=>{setTimeout(()=>document.getElementById('note1').focus({preventScroll:true}),0)});</script></body>
+</html>
