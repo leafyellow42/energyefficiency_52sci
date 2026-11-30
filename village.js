@@ -905,7 +905,7 @@ function drawRoofs(canvas,sky){
 /* ---------------- appliance store interior + repair corner ---------------- */
 const SHOP_ITEMS=[
   {id:"grade",   name:"전기 제품에 붙은 숫자 표시", at:[1.3,3.3,33], href:"energy-01.html"},
-  {id:"battery", name:"다 쓴 건전지의 두 번째 기회", at:[6.4,8.2,17], href:"mineral-02.html"},
+  {id:"battery", name:"건전지는 몇 번 쓸 수 있을까?", at:[6.4,8.2,17], href:"mineral-02.html"},
   {id:"repair",  name:"부품 하나가 고장 난 물건", at:[10.6,1.6,22], href:"mineral-03.html"}
 ];
 function drawShop(canvas,sky){
