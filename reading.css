@@ -243,19 +243,7 @@ header.h .icon svg.px {
   header.h { padding-block: 16px; }
 }
 
-.principle-figure summary {
-  padding: 9px 12px;
-  border: 1px solid var(--road);
-  border-radius: 8px;
-  background: var(--tile);
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.principle-figure[open] .media-item {
-  margin-top: 8px;
-}
-.principle-figure summary:focus-visible {
-  outline: 2px solid var(--acc);
-  outline-offset: 3px;
-}
+
+/* Both learning images are visible without captions. */
+.gal .media-item button { border: 1px solid var(--road); border-radius: 9px; }
+.gal .media-item { margin: 0; }
