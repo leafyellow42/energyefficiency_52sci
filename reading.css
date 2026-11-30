@@ -208,3 +208,37 @@ header.h .no{color:var(--acc)}
 @media(max-width:760px){header.h .icon{width:44px;height:44px}header.h{padding:20px 18px 16px}article{padding:20px 18px}.extra{padding:12px 18px}.gal{gap:10px}.media-item figcaption{padding:8px;font-size:12px}}
 
 article:last-of-type{border-radius:0 0 16px 16px}article:has(+dialog+.extra){border-radius:0}.fn,.fn-num{color:#24313b}.reading sup a{scroll-margin:16px}.footnotes>div{align-items:flex-start}.fn-num{flex:none}.footnotes a{flex:none}.media-item button:focus-visible,.fn:focus-visible{outline:2px solid var(--acc);outline-offset:3px}@media(max-width:420px){.where{float:none;margin-top:8px}.gal{grid-template-columns:1fr}.media-item img{height:auto;max-height:205px}}
+
+/* Keep title and pixel artwork in proportion across viewport sizes. */
+header.h {
+  --heading-size: clamp(25px, 3.5vw, 35px);
+  --heading-icon-ratio: 1.85;
+  --heading-art-ratio: 1.40;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(10px, 1.4vw, 16px);
+  padding-block: 20px;
+}
+header.h h1 { font-size: var(--heading-size); }
+header.h > div:not(.icon) { min-width: 0; }
+header.h .icon {
+  font-size: var(--heading-size);
+  width: calc(1em * var(--heading-icon-ratio));
+  height: calc(1em * var(--heading-icon-ratio));
+  display: grid;
+  place-items: center;
+  padding: 0;
+  align-self: center;
+}
+header.h .icon svg.px {
+  display: block;
+  width: calc(1em * var(--heading-art-ratio));
+  height: calc(1em * var(--heading-art-ratio));
+  max-width: none;
+  max-height: none;
+  margin: 0;
+}
+@media (max-width: 760px) {
+  header.h { padding-block: 16px; }
+}
